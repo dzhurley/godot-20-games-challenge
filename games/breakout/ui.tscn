@@ -128,6 +128,7 @@ theme_type_variation = &"HeaderLarge"
 theme_override_colors/font_color = Color(0.105882354, 0.73333335, 0, 1)
 theme_override_font_sizes/font_size = 58
 text = "Game Over"
+horizontal_alignment = 1
 
 [node name="Restart" type="Button" parent="GameOver" unique_id=1548210282]
 unique_name_in_owner = true
@@ -225,6 +226,8 @@ theme = ExtResource("2_osd84")
 theme_type_variation = &"HeaderLarge"
 theme_override_colors/font_color = Color(0.105882354, 0.73333335, 0, 1)
 theme_override_font_sizes/font_size = 58
+
+[node name="StartTimer" type="Timer" parent="." unique_id=1708707294]
 
 [connection signal="pressed" from="MainMenu/MarginContainer/VBoxContainer/HBoxContainer/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="MainMenu/MarginContainer/VBoxContainer/HBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]

@@ -3,22 +3,16 @@ extends Node
 @onready var brick_scene: PackedScene = load('res://games/breakout/brick.tscn')
 @onready var viewport = get_viewport().get_visible_rect().size
 
-var countdown = 4
-
-signal update_countdown
 signal remove_life
 signal score_point
 
 
-func start_countdown(reset_bricks: bool) -> void:
-	countdown = 3
-
+func reset(reset_bricks: bool) -> void:
+	$Paddle.reset();
+	$Ball.reset();
 	if reset_bricks:
 		get_tree().call_group('bricks', 'queue_free')
 		add_bricks();
-
-	$StartTimer.start()
-	_on_start_timer_timeout()
 
 	
 func start() -> void:
@@ -46,12 +40,6 @@ func _on_brick_destroyed() -> void:
 	score_point.emit()
 
 
-func _on_start_timer_timeout() -> void:
-	update_countdown.emit(countdown)
-	if countdown == 0:
-		$StartTimer.stop()
-		start()
-	countdown -= 1
 
 
 func _on_ball_exited() -> void:

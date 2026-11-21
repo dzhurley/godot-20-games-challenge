@@ -51,7 +51,4 @@ position = Vector2(150, 750)
 [node name="Ball" parent="." unique_id=2043324027 instance=ExtResource("3_ks3k6")]
 position = Vector2(170, 650)
 
-[node name="StartTimer" type="Timer" parent="." unique_id=1949942160]
-
 [connection signal="ball_exited" from="Ball" to="." method="_on_ball_exited"]
-[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]

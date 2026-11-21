@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bsa17x0v8lx7v"]
 
 [ext_resource type="Script" uid="uid://dcy0vih5bg37a" path="res://games/breakout/paddle.gd" id="1_heasy"]
-[ext_resource type="Texture2D" uid="uid://c2njbaio3hc0o" path="res://games/breakout/assets/paddle.png" id="2_subml"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lcqia"]
 size = Vector2(228, 34)
@@ -12,5 +11,8 @@ script = ExtResource("1_heasy")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1428436919]
 shape = SubResource("RectangleShape2D_lcqia")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2081698789]
-texture = ExtResource("2_subml")
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=83020903]
+position = Vector2(-2.861023e-06, 4.7683716e-07)
+scale = Vector2(2.28, 1.8888891)
+color = Color(0.11184472, 0.7625494, 0, 0.99215686)
+polygon = PackedVector2Array(-50, -9, 50, -9, 50, 9, -50, 9)
