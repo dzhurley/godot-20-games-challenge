@@ -208,6 +208,71 @@ theme_override_colors/font_color = Color(0.105882354, 0.73333335, 0, 1)
 theme_override_font_sizes/font_size = 36
 text = "Lives: 0"
 
+[node name="LevelComplete" type="CanvasLayer" parent="." unique_id=1563296266]
+visible = false
+
+[node name="Woo" type="Label" parent="LevelComplete" unique_id=1298260105]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -398.0
+offset_top = -55.00003
+offset_right = -83.0
+offset_bottom = 23.99997
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.2617994
+theme = ExtResource("2_osd84")
+theme_type_variation = &"HeaderLarge"
+theme_override_colors/font_color = Color(0.105882354, 0.73333335, 0, 1)
+theme_override_font_sizes/font_size = 58
+text = "Woo!"
+horizontal_alignment = 1
+
+[node name="Woo2" type="Label" parent="LevelComplete" unique_id=1856333163]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -157.0
+offset_top = -237.0
+offset_right = 158.0
+offset_bottom = -144.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_osd84")
+theme_type_variation = &"HeaderLarge"
+theme_override_colors/font_color = Color(0.105882354, 0.73333335, 0, 1)
+theme_override_font_sizes/font_size = 88
+text = "Woo!"
+horizontal_alignment = 1
+
+[node name="Woo3" type="Label" parent="LevelComplete" unique_id=1854988211]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 89.0
+offset_top = -144.00003
+offset_right = 404.0
+offset_bottom = -65.00003
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.2617994
+theme = ExtResource("2_osd84")
+theme_type_variation = &"HeaderLarge"
+theme_override_colors/font_color = Color(0.105882354, 0.73333335, 0, 1)
+theme_override_font_sizes/font_size = 58
+text = "Woo!"
+horizontal_alignment = 1
+
 [node name="Countdown" type="Label" parent="." unique_id=972801080]
 visible = false
 anchors_preset = 8
@@ -233,3 +298,4 @@ theme_override_font_sizes/font_size = 58
 [connection signal="pressed" from="MainMenu/MarginContainer/VBoxContainer/HBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]
 [connection signal="pressed" from="GameOver/Restart" to="." method="_on_restart_pressed"]
 [connection signal="pressed" from="GameOver/Back" to="." method="_on_back_pressed"]
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]

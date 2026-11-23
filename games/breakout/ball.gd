@@ -3,7 +3,7 @@ extends RigidBody2D
 
 @export var speed = 300
 var start_velocity = Vector2(1, -1) * speed
-var velocity = start_velocity
+var velocity = Vector2(start_velocity)
 var initial_position = Vector2(170, 650)
 var is_resetting = false
 
@@ -21,9 +21,11 @@ func _ready() -> void:
 	gravity_scale = 0
 
 
-func reset() -> void:
-	position = Vector2(170, 650)
+func reset(modifier: int) -> void:
 	freeze()
+	start_velocity = Vector2(1, -1) * (speed + (50 * modifier))
+	position = Vector2(170, 650)
+	is_resetting = true
 
 
 func start() -> void:
@@ -49,4 +51,3 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 
 func _on_ball_exited() -> void:
 	ball_exited.emit()
-	is_resetting = true

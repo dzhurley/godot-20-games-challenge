@@ -1,13 +1,22 @@
 extends Node
 
 
+var current_level = 1
 var score = 0
 var lives_remaining = 3
 
 
 func _on_ui_start() -> void:
-	$UI.update_score(score)
 	$Level.start()
+
+
+func _on_ui_fresh() -> void:
+	current_level = 1
+	score = 0
+	$UI.update_score(score)
+	lives_remaining = 3
+	$UI.update_lives(lives_remaining)
+	_on_ui_reset(true)
 
 
 func game_over() -> void:
@@ -20,6 +29,7 @@ func _on_level_remove_life() -> void:
 	if lives_remaining == 0:
 		game_over()
 	else:
+		$Level.reset(current_level, false)
 		$UI/Countdown.show()
 		$UI.start_countdown(false)
 
@@ -30,9 +40,9 @@ func _on_level_score_point() -> void:
 
 
 func _on_ui_reset(reset_bricks: bool) -> void:
-	if reset_bricks:
-		score = 0
-		$UI.update_score(score)
-		lives_remaining = 3
-		$UI.update_lives(lives_remaining)
-	$Level.reset(reset_bricks)
+	$Level.reset(current_level, reset_bricks)
+
+
+func _on_level_complete() -> void:
+	current_level += 1
+	$UI.complete_level()

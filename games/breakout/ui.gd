@@ -3,6 +3,7 @@ extends CanvasLayer
 var countdown = 4
 
 signal start
+signal fresh
 signal reset
 
 
@@ -20,7 +21,7 @@ func _on_main_menu_pressed() -> void:
 
 
 func _on_play_pressed() -> void:
-	reset.emit(true)
+	fresh.emit()
 	$MainMenu.hide()
 	$HUD.show()
 	$Countdown.show()
@@ -28,7 +29,7 @@ func _on_play_pressed() -> void:
 
 
 func _on_restart_pressed() -> void:
-	reset.emit(true)
+	fresh.emit()
 	$Countdown.show()
 	$GameOver.hide()
 	start_countdown(true)
@@ -52,7 +53,6 @@ func update_score(score: int) -> void:
 func start_countdown(reset_bricks: bool) -> void:
 	countdown = 3
 	reset.emit(reset_bricks)
-	$StartTimer.timeout.connect(_on_start_timer_timeout)
 	$StartTimer.start()
 	_on_start_timer_timeout()
 
@@ -77,3 +77,15 @@ func update_countdown(value: int) -> void:
 func hide_go():
 	$Countdown.text = ""
 	$Countdown.hide()
+
+func complete_level() -> void:
+	$LevelComplete.show()
+	for node in get_node('LevelComplete').get_children():
+		node.show()
+		await get_tree().create_timer(0.6).timeout
+	$Countdown.show()
+	start_countdown(true)
+
+	for node in get_node('LevelComplete').get_children():
+		node.hide()
+	$LevelComplete.hide()
