@@ -24,11 +24,9 @@ func start() -> void:
 func add_bricks(current_level: int) -> void:
 	var y = 150;
 	var x = 150;
-	var count = 0;
 	while y < (viewport.y / 2 - 100):
 		while x < (viewport.x - 150):
 			var brick = add_brick(x, y, current_level)
-			count += 1
 			x += get_brick_width(brick) + 5
 		x = 150
 		y += 50

@@ -25,6 +25,13 @@ window/size/always_on_top=true
 
 enabled=PackedStringArray("res://addons/godot_vim/plugin.cfg")
 
+[importer_defaults]
+
+wav={
+&"edit/normalize": true,
+&"edit/trim": true
+}
+
 [input]
 
 ui_accept={
