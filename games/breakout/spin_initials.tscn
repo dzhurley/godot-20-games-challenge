@@ -1,0 +1,156 @@
+[gd_scene format=3 uid="uid://csrwmt1b44rhr"]
+
+[ext_resource type="Script" uid="uid://b7knqqcj8vntb" path="res://games/breakout/spin_initials.gd" id="1_wrlf0"]
+[ext_resource type="Theme" uid="uid://3x40o261fr8f" path="res://assets/menu_theme.tres" id="2_yyxdj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wrlf0"]
+bg_color = Color(0.13333334, 0.13333334, 0.13333334, 1)
+expand_margin_left = 6.0
+expand_margin_top = 2.0
+expand_margin_right = 6.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yyxdj"]
+bg_color = Color(0.13333334, 0.13333334, 0.13333334, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+expand_margin_left = 8.0
+expand_margin_top = 4.0
+expand_margin_right = 8.0
+expand_margin_bottom = 6.0
+
+[node name="SpinInitials" type="HBoxContainer" unique_id=224522611]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -78.0
+offset_top = -47.5
+offset_right = 78.0
+offset_bottom = 47.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 44
+script = ExtResource("1_wrlf0")
+
+[node name="First" type="Label" parent="." unique_id=624298175]
+z_index = 1
+layout_mode = 2
+focus_neighbor_left = NodePath("../SubmitScore")
+focus_previous = NodePath("../SubmitScore")
+focus_mode = 2
+theme = ExtResource("2_yyxdj")
+theme_override_colors/font_color = Color(0.105882354, 0.73333335, 0, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_wrlf0")
+theme_override_styles/focus = SubResource("StyleBoxFlat_yyxdj")
+text = "A"
+horizontal_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="First" unique_id=1742979040]
+show_behind_parent = true
+z_index = -1
+layout_mode = 0
+offset_left = 3.000002
+offset_top = 10.500002
+offset_right = 43.0
+offset_bottom = 50.5
+rotation = 0.7853982
+scale = Vector2(1.1781472, 1.149281)
+pivot_offset = Vector2(30, 0)
+color = Color(0.13333334, 0.13333334, 0.13333334, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="First" unique_id=987404400]
+show_behind_parent = true
+layout_mode = 0
+offset_left = -27.0
+offset_top = -6.0
+offset_right = 43.0
+offset_bottom = 43.0
+color = Color(0.18039216, 0.18039216, 0.18039216, 1)
+
+[node name="Middle" type="Label" parent="." unique_id=101039116]
+z_index = 1
+layout_mode = 2
+focus_mode = 2
+theme = ExtResource("2_yyxdj")
+theme_override_colors/font_color = Color(0.105882354, 0.73333335, 0, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_wrlf0")
+theme_override_styles/focus = SubResource("StyleBoxFlat_yyxdj")
+text = "A"
+horizontal_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="Middle" unique_id=110962004]
+show_behind_parent = true
+z_index = -1
+layout_mode = 0
+offset_left = 3.000002
+offset_top = 10.500002
+offset_right = 43.0
+offset_bottom = 50.5
+rotation = 0.7853982
+scale = Vector2(1.164721, 1.1758769)
+pivot_offset = Vector2(30, 0)
+color = Color(0.13333334, 0.13333334, 0.13333334, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Middle" unique_id=369395940]
+show_behind_parent = true
+layout_mode = 0
+offset_left = -27.0
+offset_top = -6.0
+offset_right = 43.0
+offset_bottom = 43.0
+color = Color(0.18039216, 0.18039216, 0.18039216, 1)
+
+[node name="Last" type="Label" parent="." unique_id=1892300527]
+z_index = 1
+layout_mode = 2
+focus_mode = 2
+theme = ExtResource("2_yyxdj")
+theme_override_colors/font_color = Color(0.105882354, 0.73333335, 0, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_wrlf0")
+theme_override_styles/focus = SubResource("StyleBoxFlat_yyxdj")
+text = "A"
+horizontal_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="Last" unique_id=2007347556]
+show_behind_parent = true
+z_index = -1
+layout_mode = 0
+offset_left = 3.000002
+offset_top = 10.500002
+offset_right = 43.0
+offset_bottom = 50.5
+rotation = 0.7853982
+scale = Vector2(1.1675643, 1.1600955)
+pivot_offset = Vector2(30, 0)
+color = Color(0.13333334, 0.13333334, 0.13333334, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Last" unique_id=1034416420]
+show_behind_parent = true
+layout_mode = 0
+offset_left = -27.0
+offset_top = -6.0
+offset_right = 43.0
+offset_bottom = 43.0
+color = Color(0.18039216, 0.18039216, 0.18039216, 1)
+
+[node name="SubmitScore" type="Button" parent="." unique_id=894695270]
+layout_mode = 2
+focus_neighbor_right = NodePath("../First")
+focus_next = NodePath("../First")
+theme = ExtResource("2_yyxdj")
+theme_override_colors/font_color = Color(0.105882354, 0.73333335, 0, 1)
+theme_override_colors/font_focus_color = Color(0.105882354, 0.73333335, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.105882354, 0.73333335, 0, 1)
+text = "Submit"
+
+[connection signal="pressed" from="SubmitScore" to="." method="_on_submit_score_pressed"]

@@ -33,7 +33,7 @@ shape = SubResource("RectangleShape2D_0o2n3")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1772836076]
 scale = Vector2(1.6399999, 2.4444444)
-color = Color(1.686252, 0, 0.36665496, 1)
+color = Color(0.105882354, 0.73333335, 0, 1)
 polygon = PackedVector2Array(-50, -9, 50, -9, 50, 9, -50, 9)
 
 [node name="BrickSound" type="AudioStreamPlayer" parent="." unique_id=1996276752]

@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://oko3mgvyqkp3"]
+
+[ext_resource type="Theme" uid="uid://3x40o261fr8f" path="res://assets/menu_theme.tres" id="1_7vk25"]
+[ext_resource type="Script" uid="uid://7ai1hxikvsrp" path="res://games/breakout/high_scores.gd" id="1_qcmk2"]
+
+[node name="HighScores" type="MarginContainer" unique_id=1807687029]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 0.9986649)
+size_flags_horizontal = 4
+script = ExtResource("1_qcmk2")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=307144889]
+layout_mode = 2
+color = Color(0.25490198, 0, 0.29803923, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=322856150]
+layout_mode = 2
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_bottom = 70
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1787021095]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=148500828]
+layout_mode = 2
+theme = ExtResource("1_7vk25")
+theme_override_colors/font_color = Color(0.105882354, 0.73333335, 0, 1)
+theme_override_font_sizes/font_size = 76
+text = "Hall Of Winners!"
+
+[node name="Scores" type="Label" parent="MarginContainer/VBoxContainer" unique_id=64894878]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("1_7vk25")
+theme_override_colors/font_color = Color(0.10980392, 0.73333335, 0, 1)
+theme_override_font_sizes/font_size = 46
+horizontal_alignment = 1
+
+[node name="Back" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1782134897]
+layout_mode = 2
+size_flags_horizontal = 4
+focus_neighbor_left = NodePath("../MainMenu")
+focus_neighbor_top = NodePath("../MainMenu")
+focus_neighbor_right = NodePath("../MainMenu")
+focus_neighbor_bottom = NodePath("../MainMenu")
+focus_next = NodePath("../MainMenu")
+focus_previous = NodePath("../MainMenu")
+theme = ExtResource("1_7vk25")
+theme_override_colors/font_color = Color(0.105882354, 0.73333335, 0, 1)
+theme_override_colors/font_focus_color = Color(0.105882354, 0.73333335, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.105882354, 0.73333335, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "Back"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]

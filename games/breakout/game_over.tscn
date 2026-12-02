@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://cougtbubelvfx"]
+
+[ext_resource type="Script" uid="uid://cmclxunrv5nev" path="res://games/breakout/game_over.gd" id="1_0g6mb"]
+[ext_resource type="Theme" uid="uid://3x40o261fr8f" path="res://assets/menu_theme.tres" id="1_tyftn"]
+[ext_resource type="PackedScene" uid="uid://csrwmt1b44rhr" path="res://games/breakout/spin_initials.tscn" id="3_pxejy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pxejy"]
+bg_color = Color(0.18039216, 0.18039216, 0.18039216, 1)
+
+[node name="GameOver" type="PanelContainer" unique_id=301806372]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.5
+offset_top = -74.5
+offset_right = 130.5
+offset_bottom = 74.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_tyftn")
+theme_override_styles/panel = SubResource("StyleBoxFlat_pxejy")
+script = ExtResource("1_0g6mb")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=921808821]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1315345815]
+layout_mode = 2
+theme_override_constants/separation = 48
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1349373317]
+layout_mode = 2
+theme = ExtResource("1_tyftn")
+theme_type_variation = &"HeaderLarge"
+theme_override_colors/font_color = Color(0.105882354, 0.73333335, 0, 1)
+theme_override_font_sizes/font_size = 58
+text = "Game Over"
+horizontal_alignment = 1
+
+[node name="ScoreDisplay" type="Label" parent="MarginContainer/VBoxContainer" unique_id=291566467]
+layout_mode = 2
+theme = ExtResource("1_tyftn")
+theme_override_colors/font_color = Color(0.105882354, 0.73333335, 0, 1)
+theme_override_font_sizes/font_size = 26
+text = "Final Score:"
+horizontal_alignment = 1
+
+[node name="SpinInitials" parent="MarginContainer/VBoxContainer" unique_id=224522611 instance=ExtResource("3_pxejy")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=49812882]
+layout_mode = 2
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="Restart" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=561527905]
+unique_name_in_owner = true
+layout_mode = 2
+focus_neighbor_right = NodePath("../Back")
+focus_next = NodePath("../Back")
+theme = ExtResource("1_tyftn")
+theme_override_colors/font_color = Color(0.105882354, 0.73333335, 0, 1)
+theme_override_colors/font_focus_color = Color(0.105882354, 0.73333335, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.105882354, 0.73333335, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "Restart"
+
+[node name="Back" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1103839914]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+focus_neighbor_left = NodePath("../Restart")
+focus_previous = NodePath("../Restart")
+theme = ExtResource("1_tyftn")
+theme_override_colors/font_color = Color(0.105882354, 0.73333335, 0, 1)
+theme_override_colors/font_focus_color = Color(0.105882354, 0.73333335, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.105882354, 0.73333335, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "Back"
+
+[connection signal="submitted" from="MarginContainer/VBoxContainer/SpinInitials" to="." method="_on_spin_initials_submitted"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Back" to="." method="_on_back_pressed"]

@@ -4,4 +4,4 @@
 
 [resource]
 default_font = ExtResource("1_tf8oi")
-Button/colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_hover_color = Color(0.9490196, 0.9490196, 0.9490196, 1)

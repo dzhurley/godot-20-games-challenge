@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bq68458rt57k4" path="res://games/breakout/ui.gd" id="1_osd84"]
 [ext_resource type="Theme" uid="uid://3x40o261fr8f" path="res://assets/menu_theme.tres" id="2_osd84"]
+[ext_resource type="PackedScene" uid="uid://cougtbubelvfx" path="res://games/breakout/game_over.tscn" id="3_r7xhe"]
+[ext_resource type="PackedScene" uid="uid://oko3mgvyqkp3" path="res://games/breakout/high_scores.tscn" id="4_5bgkt"]
 
 [node name="UI" type="CanvasLayer" unique_id=981931134]
 script = ExtResource("1_osd84")
@@ -13,6 +15,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(1, 1.0010871)
 
 [node name="ColorRect" type="ColorRect" parent="MainMenu" unique_id=1556263699]
 layout_mode = 1
@@ -30,6 +33,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(1.0018786, 0.9983004)
 theme_override_constants/margin_left = 64
 theme_override_constants/margin_top = 128
 theme_override_constants/margin_right = 64
@@ -58,10 +62,8 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0
 focus_neighbor_left = NodePath("../MainMenu")
-focus_neighbor_top = NodePath("../MainMenu")
-focus_neighbor_right = NodePath("../MainMenu")
-focus_neighbor_bottom = NodePath("../MainMenu")
-focus_next = NodePath("../MainMenu")
+focus_neighbor_right = NodePath("../Scores")
+focus_next = NodePath("../Scores")
 focus_previous = NodePath("../MainMenu")
 theme = ExtResource("2_osd84")
 theme_override_colors/font_color = Color(0.105882354, 0.73333335, 0, 1)
@@ -70,17 +72,30 @@ theme_override_colors/font_pressed_color = Color(0.105882354, 0.73333335, 0, 1)
 theme_override_font_sizes/font_size = 64
 text = "START!"
 
+[node name="Scores" type="Button" parent="MainMenu/MarginContainer/VBoxContainer/HBoxContainer" unique_id=286167609]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+focus_neighbor_left = NodePath("../Play")
+focus_neighbor_right = NodePath("../MainMenu")
+focus_next = NodePath("../MainMenu")
+focus_previous = NodePath("../Play")
+theme = ExtResource("2_osd84")
+theme_override_colors/font_color = Color(0.105882354, 0.73333335, 0, 1)
+theme_override_colors/font_focus_color = Color(0.105882354, 0.73333335, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.105882354, 0.73333335, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "SCORES!"
+
 [node name="MainMenu" type="Button" parent="MainMenu/MarginContainer/VBoxContainer/HBoxContainer" unique_id=258779843]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
-focus_neighbor_left = NodePath("../Play")
-focus_neighbor_top = NodePath("../Play")
+focus_neighbor_left = NodePath("../Scores")
 focus_neighbor_right = NodePath("../Play")
-focus_neighbor_bottom = NodePath("../Play")
 focus_next = NodePath("../Play")
-focus_previous = NodePath("../Play")
+focus_previous = NodePath("../Scores")
 theme = ExtResource("2_osd84")
 theme_override_colors/font_color = Color(0.105882354, 0.73333335, 0, 1)
 theme_override_colors/font_focus_color = Color(0.105882354, 0.73333335, 0, 1)
@@ -88,120 +103,37 @@ theme_override_colors/font_pressed_color = Color(0.105882354, 0.73333335, 0, 1)
 theme_override_font_sizes/font_size = 64
 text = "SEE YA!"
 
-[node name="GameOver" type="Control" parent="." unique_id=28388126]
+[node name="GameOver" parent="." unique_id=366569382 instance=ExtResource("3_r7xhe")]
 visible = false
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 
-[node name="ColorRect" type="ColorRect" parent="GameOver" unique_id=2060340770]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 371.0
-offset_top = 225.0
-offset_right = -371.0
-offset_bottom = -183.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0.23529412)
-
-[node name="Title" type="Label" parent="GameOver" unique_id=1793629037]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -157.0
-offset_top = -77.0
-offset_right = 158.0
-offset_bottom = 2.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("2_osd84")
-theme_type_variation = &"HeaderLarge"
-theme_override_colors/font_color = Color(0.105882354, 0.73333335, 0, 1)
-theme_override_font_sizes/font_size = 58
-text = "Game Over"
-horizontal_alignment = 1
-
-[node name="Restart" type="Button" parent="GameOver" unique_id=1548210282]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -139.0
-offset_top = 49.0
-offset_right = -19.0
-offset_bottom = 102.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 0
-focus_neighbor_bottom = NodePath("../Main Menu")
-focus_next = NodePath("../Main Menu")
-theme = ExtResource("2_osd84")
-theme_override_colors/font_color = Color(0.105882354, 0.73333335, 0, 1)
-theme_override_colors/font_focus_color = Color(0.105882354, 0.73333335, 0, 1)
-theme_override_colors/font_pressed_color = Color(0.105882354, 0.73333335, 0, 1)
-theme_override_font_sizes/font_size = 32
-text = "Restart"
-
-[node name="Back" type="Button" parent="GameOver" unique_id=830017227]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 60.0
-offset_top = 49.0
-offset_right = 142.0
-offset_bottom = 102.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 0
-focus_neighbor_bottom = NodePath("../Main Menu")
-focus_next = NodePath("../Main Menu")
-theme = ExtResource("2_osd84")
-theme_override_colors/font_color = Color(0.105882354, 0.73333335, 0, 1)
-theme_override_colors/font_focus_color = Color(0.105882354, 0.73333335, 0, 1)
-theme_override_colors/font_pressed_color = Color(0.105882354, 0.73333335, 0, 1)
-theme_override_font_sizes/font_size = 32
-text = "Back"
+[node name="HighScores" parent="." unique_id=1807687029 instance=ExtResource("4_5bgkt")]
+visible = false
 
 [node name="HUD" type="MarginContainer" parent="." unique_id=894059545]
 visible = false
-offset_right = 112.0
-offset_bottom = 66.0
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 54.0
+grow_horizontal = 2
+size_flags_vertical = 4
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HUD" unique_id=1011951779]
-layout_mode = 2
-
-[node name="Score" type="Label" parent="HUD/VBoxContainer" unique_id=673144472]
+[node name="Score" type="Label" parent="HUD" unique_id=673144472]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 0
 theme = ExtResource("2_osd84")
 theme_type_variation = &"HeaderLarge"
 theme_override_colors/font_color = Color(0.105882354, 0.73333335, 0, 1)
 theme_override_font_sizes/font_size = 36
 text = "Score: 0"
 
-[node name="Lives" type="Label" parent="HUD/VBoxContainer" unique_id=1544475986]
+[node name="Lives" type="Label" parent="HUD" unique_id=1544475986]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 8
 theme = ExtResource("2_osd84")
 theme_type_variation = &"HeaderLarge"
 theme_override_colors/font_color = Color(0.105882354, 0.73333335, 0, 1)
@@ -295,7 +227,10 @@ theme_override_font_sizes/font_size = 58
 [node name="StartTimer" type="Timer" parent="." unique_id=1708707294]
 
 [connection signal="pressed" from="MainMenu/MarginContainer/VBoxContainer/HBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="MainMenu/MarginContainer/VBoxContainer/HBoxContainer/Scores" to="." method="_on_scores_pressed"]
 [connection signal="pressed" from="MainMenu/MarginContainer/VBoxContainer/HBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]
-[connection signal="pressed" from="GameOver/Restart" to="." method="_on_restart_pressed"]
-[connection signal="pressed" from="GameOver/Back" to="." method="_on_back_pressed"]
+[connection signal="backed" from="GameOver" to="." method="_on_backed"]
+[connection signal="new_high_score" from="GameOver" to="." method="_on_game_over_new_high_score"]
+[connection signal="restarted" from="GameOver" to="." method="_on_restarted"]
+[connection signal="exited_high_scores" from="HighScores" to="." method="_on_scores_back_pressed"]
 [connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
