@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b2frn4s50gyyh"]
+
+[ext_resource type="Script" uid="uid://bjx1dxivtvwrf" path="res://games/frogger/player.gd" id="1_lw2v7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lw2v7"]
+size = Vector2(50, 50)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_friiw"]
+
+[node name="Player" type="CharacterBody2D" unique_id=1145487048]
+script = ExtResource("1_lw2v7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=389160038]
+shape = SubResource("RectangleShape2D_lw2v7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=588586789]
+scale = Vector2(48, 48)
+texture = SubResource("PlaceholderTexture2D_friiw")

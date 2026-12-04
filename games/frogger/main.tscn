@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://ds1eufxkth8i1"]
+
+[ext_resource type="PackedScene" uid="uid://dw3mnbjn4pv32" path="res://games/frogger/ui.tscn" id="1_kagaw"]
+[ext_resource type="Script" uid="uid://e6a6d21e1gtk" path="res://games/frogger/main.gd" id="1_xlix3"]
+
+[node name="Main" type="Node" unique_id=523536660]
+script = ExtResource("1_xlix3")
+
+[node name="UI" parent="." unique_id=222481558 instance=ExtResource("1_kagaw")]
+
+[connection signal="game_started" from="UI" to="." method="_on_ui_game_started"]
