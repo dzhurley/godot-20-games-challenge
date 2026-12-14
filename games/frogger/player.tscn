@@ -3,16 +3,22 @@
 [ext_resource type="Script" uid="uid://bjx1dxivtvwrf" path="res://games/frogger/player.gd" id="1_lw2v7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lw2v7"]
-size = Vector2(50, 50)
+size = Vector2(30, 30)
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_friiw"]
 
-[node name="Player" type="CharacterBody2D" unique_id=1145487048]
+[node name="Player" type="Area2D" unique_id=1227968520]
 script = ExtResource("1_lw2v7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=389160038]
 shape = SubResource("RectangleShape2D_lw2v7")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=588586789]
-scale = Vector2(48, 48)
+scale = Vector2(28, 28)
 texture = SubResource("PlaceholderTexture2D_friiw")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1790841626]
+collide_with_areas = true
+collide_with_bodies = false
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
