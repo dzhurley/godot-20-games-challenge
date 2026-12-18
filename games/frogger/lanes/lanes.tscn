@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://byt2yaq5m56ft"]
+
+[ext_resource type="Script" uid="uid://c2nkcinuwpnfq" path="res://games/frogger/lanes/lanes.gd" id="1_jim18"]
+
+[node name="Lanes" type="Node2D" unique_id=142804059]
+script = ExtResource("1_jim18")

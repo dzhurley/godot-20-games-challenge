@@ -6,6 +6,11 @@
 [node name="Main" type="Node" unique_id=523536660]
 script = ExtResource("1_xlix3")
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1565072048]
+offset_right = 1280.0
+offset_bottom = 800.0
+color = Color(0.08627451, 0.23137255, 0.1764706, 1)
+
 [node name="UI" parent="." unique_id=222481558 instance=ExtResource("1_kagaw")]
 
 [connection signal="game_started" from="UI" to="." method="_on_ui_game_started"]

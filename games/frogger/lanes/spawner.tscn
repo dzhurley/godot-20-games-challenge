@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://t75t47gxs70g"]
+
+[ext_resource type="Script" uid="uid://dd08gf6rnthv3" path="res://games/frogger/lanes/spawner.gd" id="1_xtubc"]
+
+[node name="Spawner" type="Node2D" unique_id=259461521]
+script = ExtResource("1_xtubc")
