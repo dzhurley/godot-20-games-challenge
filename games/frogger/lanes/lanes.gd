@@ -3,8 +3,8 @@ extends Node2D
 var spawner_scene = load('res://games/frogger/lanes/spawner.tscn')
 
 # top to bottom spawners
-var water_lanes = [725, 675, 625, 575, 525, 475]
-var land_lanes = [375, 325, 275, 225, 175, 125]
+var land_lanes = [475, 525, 575, 625, 675, 725]
+var water_lanes = [125, 175, 225, 275, 325, 375]
 
 var left_start_offset = 165
 var right_start_offset = 1115

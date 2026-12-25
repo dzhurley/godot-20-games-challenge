@@ -3,12 +3,12 @@
 [ext_resource type="Script" uid="uid://bewqg6c102ord" path="res://games/frogger/lanes/spawn.gd" id="1_1st31"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1st31"]
-size = Vector2(77, 30)
+size = Vector2(77, 40)
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_gutdf"]
-size = Vector2(75, 28)
+size = Vector2(75, 38)
 
-[node name="Spawn" type="AnimatableBody2D" unique_id=1474215854]
+[node name="Spawn" type="AnimatableBody2D" unique_id=1812697629]
 collision_layer = 8
 script = ExtResource("1_1st31")
 

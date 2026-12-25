@@ -1,26 +1,113 @@
 [gd_scene format=3 uid="uid://b2frn4s50gyyh"]
 
 [ext_resource type="Script" uid="uid://bjx1dxivtvwrf" path="res://games/frogger/player.gd" id="1_lw2v7"]
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_lw2v7"]
-size = Vector2(28, 28)
+[ext_resource type="Texture2D" uid="uid://brfr1gi8yfghu" path="res://games/frogger/assets/frogger.png" id="2_friiw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lw2v7"]
 size = Vector2(28, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pq4iv"]
+atlas = ExtResource("2_friiw")
+region = Rect2(0, 50, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_818ka"]
+atlas = ExtResource("2_friiw")
+region = Rect2(50, 50, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oricf"]
+atlas = ExtResource("2_friiw")
+region = Rect2(0, 150, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qnu05"]
+atlas = ExtResource("2_friiw")
+region = Rect2(50, 150, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vrpp1"]
+atlas = ExtResource("2_friiw")
+region = Rect2(0, 100, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a38oi"]
+atlas = ExtResource("2_friiw")
+region = Rect2(50, 100, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mdysn"]
+atlas = ExtResource("2_friiw")
+region = Rect2(0, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4kq4w"]
+atlas = ExtResource("2_friiw")
+region = Rect2(50, 0, 50, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4va7f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pq4iv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_818ka")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pq4iv")
+}],
+"loop": 0,
+"name": &"down",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oricf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qnu05")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oricf")
+}],
+"loop": 0,
+"name": &"left",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vrpp1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a38oi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vrpp1")
+}],
+"loop": 0,
+"name": &"right",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mdysn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4kq4w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mdysn")
+}],
+"loop": 0,
+"name": &"up",
+"speed": 1.0
+}]
 
 [node name="Player" type="Area2D" unique_id=1617770549]
 collision_mask = 14
 script = ExtResource("1_lw2v7")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=588586789]
-texture = SubResource("PlaceholderTexture2D_lw2v7")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=389160038]
 shape = SubResource("RectangleShape2D_lw2v7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=90515188]
+sprite_frames = SubResource("SpriteFrames_4va7f")
+animation = &"up"
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1790841626]
 collide_with_areas = true
 collide_with_bodies = false
-
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
-[connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]
